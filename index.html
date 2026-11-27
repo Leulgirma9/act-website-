@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Neon Catch — CSS-only game</title>
+	<style>
+		:root { color-scheme: dark; --cyan: #61f6ff; --pink: #ff55b8; }
+		* { box-sizing: border-box; }
+		body {
+			margin: 0; min-height: 100vh; display: grid; place-items: center;
+			background: radial-gradient(ellipse at 50% 20%, #20234f 0, #0d1026 45%, #070813 100%);
+			color: #f5f6ff; font: 16px/1.5 system-ui, sans-serif;
+		}
+		.game { width: min(94vw, 760px); padding: 28px; border: 1px solid #ffffff20; border-radius: 24px; background: #101326d9; box-shadow: 0 24px 80px #0008; }
+		header { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+		h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1; letter-spacing: -.06em; }
+		h1 span { color: var(--cyan); }
+		p { margin: 10px 0 0; color: #b6bad2; }
+		.badge { padding: 7px 12px; border: 1px solid #61f6ff55; border-radius: 99px; color: var(--cyan); font-size: .75rem; white-space: nowrap; }
+		.instructions { margin: 22px 0 12px; display: flex; justify-content: space-between; color: #b6bad2; font-size: .9rem; }
+		.arena { position: relative; height: min(53vh, 390px); min-height: 270px; overflow: hidden; border: 1px solid #ffffff20; border-radius: 18px; background-color: #0a0c1a; background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px); background-size: 32px 32px; }
+		.arena::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #61f6ff12, transparent 55%); pointer-events: none; }
+		input { position: absolute; opacity: 0; pointer-events: none; }
+		.start, .again { display: inline-block; margin-top: 20px; padding: 12px 20px; border-radius: 11px; background: var(--cyan); color: #06121a; font-weight: 800; cursor: pointer; transition: transform .18s, filter .18s; }
+		.start:hover, .again:hover { transform: translateY(-2px); filter: brightness(1.12); }
+		.target { display: none; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; border: 0; border-radius: 50%; transform: translate(-50%, -50%); cursor: crosshair; background: radial-gradient(circle, #fff 0 8%, var(--cyan) 10% 27%, #167bff 30% 46%, #172554 49% 59%, transparent 62%); filter: drop-shadow(0 0 13px var(--cyan)); animation: pulse 1s ease-in-out infinite alternate; }
+		#play:checked ~ .game .target { display: block; }
+		#hit:checked ~ .game .target { display: none; }
+		.target:hover { transform: translate(-50%, -50%) scale(1.15); }
+		.target:active { transform: translate(-50%, -50%) scale(.8); }
+		.status { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #8d92ae; }
+		.status strong { display: block; color: #fff; font-size: 1.25rem; }
+		.ready, .won { display: none; }
+		#play:not(:checked) ~ .game .ready { display: block; }
+		#play:checked ~ .game .status { display: none; }
+		#hit:checked ~ .game .won { display: block; }
+		#hit:checked ~ .game .status { display: grid; }
+		#play:checked ~ .game .start { display: none; }
+		#hit:checked ~ .game .again { display: inline-block; }
+		.again { display: none; background: var(--pink); color: #21091a; }
+		.hint { margin-top: 12px; color: #737994; font-size: .78rem; }
+		@keyframes pulse { to { filter: drop-shadow(0 0 24px var(--cyan)); } }
+		@media (max-width: 520px) { .game { padding: 20px; } .badge { display: none; } .instructions { font-size: .8rem; } }
+	</style>
+</head>
+<body>
+	<input id="play" type="checkbox" aria-label="Start game">
+	<input id="hit" type="checkbox" aria-label="Catch the target">
+	<main class="game">
+		<header>
+			<div><h1>NEON <span>CATCH</span></h1><p>A tiny arcade challenge. One target. One click.</p></div>
+			<div class="badge">CSS-ONLY GAME</div>
+		</header>
+		<div class="instructions"><span>✦ Find the glowing orb</span><span>✦ Click it to catch it</span></div>
+		<section class="arena" aria-label="Game arena">
+			<div class="status ready"><div><strong>Ready, player one?</strong>Press start to reveal your target.</div></div>
+			<div class="status won"><div><strong>✨ NICE CATCH! ✨</strong>You got it. Play again?</div></div>
+			<label class="target" for="hit" aria-label="Catch the glowing target"></label>
+		</section>
+		<label class="start" for="play">▶ &nbsp; START GAME</label>
+		<label class="again" for="play">↻ &nbsp; PLAY AGAIN</label>
+		<div class="hint">Tip: This game uses only HTML and CSS—no scripts, no downloads.</div>
+	</main>
+</body>
+</html>
